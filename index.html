@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Mapa Interativo</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+}
+
+#map{
+width:100vw;
+height:100vh;
+background:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+// LIMITES
+var bounds = [[0,0], [1000,1000]];
+
+// MAPA
+var map = L.map('map', {
+
+    crs: L.CRS.Simple,
+
+    minZoom: 0,
+    maxZoom: 5,
+    zoom: 2,
+
+    zoomSnap: 0.25,
+    zoomDelta: 0.5,
+
+    scrollWheelZoom: true,
+
+    maxBounds: bounds,
+    maxBoundsViscosity: 1.0
+
+});
+
+// IMAGEM
+var image = L.imageOverlay("mapa.png", bounds).addTo(map);
+
+map.fitBounds(bounds);
+
+
+// =============================
+// LOCAIS
+// =============================
+
+var locais = [
+
+{nome:"Praca", coord:[250,475]},
+{nome:"Samir / Mirror", coord:[276,547]},
+{nome:"Veneza", coord:[240,376]},
+{nome:"Guetos", coord:[195,459]},
+{nome:"Industrias / Porto", coord:[150,536]},
+{nome:"Banco Central", coord:[335,494]},
+{nome:"Shopping", coord:[309,441]},
+{nome:"Hospital", coord:[299,421]},
+{nome:"Vermelho", coord:[262,432]},
+{nome:"Golf / Playboy", coord:[340,359]},
+{nome:"Universidade", coord:[347,278]},
+{nome:"Padaria / Rainbow / Hotel", coord:[345,410]},
+{nome:"Arcadius", coord:[270,455]},
+{nome:"Porto", coord:[75,542]},
+{nome:"Eólicos", coord:[488,639]},
+{nome:"Pista de Moto", coord:[513,539]},
+{nome:"Vinhedo", coord:[495,307]},
+{nome:"Madeireira", coord:[760,395]},
+{nome:"Pops", coord:[850,575]},
+{nome:"Aero Trevor", coord:[581,584]},
+{nome:"Fazenda", coord:[417,569]},
+{nome:"Teatro", coord:[373,518]},
+{nome:"Posto China", coord:[243,398]},
+{nome:"Cassino", coord:[329,535]},
+{nome:"Base Arcanjo", coord:[290,660]},
+{nome:"DP Sul / observatório", coord:[415,423]},
+{nome:"FamTour", coord:[285,343]},
+{nome:"HP Guetos / Impound", coord:[209,488]}
+
+];
+
+
+// =============================
+// CRIAR MARCADORES
+// =============================
+
+locais.forEach(function(lugar){
+
+    // GLOW
+    L.circleMarker(lugar.coord,{
+        radius:14,
+        color:"transparent",
+        fillColor:"red",
+        fillOpacity:0.25
+    }).addTo(map);
+
+    // MARCADOR
+    var marker = L.circleMarker(lugar.coord,{
+        radius:6,
+        color:"white",
+        weight:2,
+        fillColor:"red",
+        fillOpacity:1
+    }).addTo(map);
+
+    marker.bindTooltip(lugar.nome,{direction:"top"});
+
+    marker.bindPopup(lugar.nome);
+
+    marker.on("click",function(){
+        map.setView(lugar.coord,3);
+    });
+
+});
+
+</script>
+
+</body>
+</html>
